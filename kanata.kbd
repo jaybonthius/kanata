@@ -34,6 +34,6 @@
 
 (defalias
   grv (tap-hold-press 200 200 grv (layer-toggle arrows))
-  spc (tap-hold-press 200 200 spc (layer-toggle arrows))
+  spc (tap-hold-press 200 200 spc (multi lmet lalt lctl))
   fnl (tap-hold 200 200 fn (layer-toggle fn))
 )
