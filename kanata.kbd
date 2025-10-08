@@ -32,8 +32,13 @@
   _
 )
 
+(defvar
+      tap-time 200
+      hold-time 250
+)
+
 (defalias
-  grv (tap-hold-press 200 200 grv (layer-toggle arrows))
-  spc (tap-hold-press 200 200 spc (multi lmet lalt lctl))
-  fnl (tap-hold 200 200 fn (layer-toggle fn))
+  grv (tap-hold-press $tap-time $hold-time grv (layer-toggle arrows))
+  spc (tap-hold-press $tap-time $hold-time spc (multi lmet lalt lctl))
+  fnl (tap-hold $tap-time $hold-time fn (layer-toggle fn))
 )
