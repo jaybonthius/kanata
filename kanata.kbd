@@ -1,18 +1,41 @@
 (defcfg
-  process-unmapped-keys yes
+process-unmapped-keys yes 
 )
 
-(defsrc
+(defvirtualkeys
+  fasttypingstate XX
+  ;; PRE1.10 fasttypingtoggle (on-press toggle-virtualkey fasttypingstate)
 )
 
-(deftemplate charmod (char mod)
-  (switch 
-    ((key-timing 3 less-than 250)) $char break
-    () (tap-hold-release-timeout 200 500 $char $mod $char) break
+(defvar
+  tot 220  ;; time out tap
+)
+
+(deftemplate type (action)
+  (multi
+    (fork
+       (hold-for-duration 55 fasttypingstate)
+       ;; PRE1.10 (hold-for-duration 55 fasttypingtoggle) ;; short timeouts seem to work best 
+      XX
+      (lctl rctl lalt ralt lmet rmet)
+    )
+    $action
   )
 )
 
-(deflayermap (main)
+(deftemplate homerowmod (timeouttap timeouthold keytap keyhold)
+  (switch
+    ((input virtual fasttypingstate)) (t! type $keytap) break
+    () (tap-hold $timeouttap $timeouthold
+         (t! type $keytap)
+         $keyhold
+       ) break
+  )
+)
+(defsrc )
+
+(deflayermap (base)
+  ;; function keys
   f1 brdn
   f2 brup
   f7 prev
@@ -22,19 +45,28 @@
   f11 vold
   f12 volu
   fn (layer-toggle fn)
-  a (t! charmod a lctl)
-  s (t! charmod s lalt)
-  d (t! charmod d lmet)
-  f (t! charmod f lsft)
-  v (t! charmod v (multi lmet lalt lctl)) ;; meh
-  c (t! charmod c (multi lmet lalt lctl lshft)) ;; hyper
-  , (t! charmod , (multi lmet lalt lctl lshift)) ;; hyper
-  m (t! charmod m (multi lmet lalt lctl)) ;; meh
-  j (t! charmod j rsft)
-  k (t! charmod k rmet)
-  l (t! charmod l ralt)
-  ; (t! charmod ; rctl)
-  ;; reserve space and backspace (thumbs on Glove80) for keyboard layers.
+  ;; define home row mods
+  f (t! homerowmod $tot 160 f lsft)
+  j (t! homerowmod $tot 160 j rsft)
+  d (t! homerowmod $tot 300 d lmet)
+  k (t! homerowmod $tot 300 k rmet)
+  s (t! homerowmod $tot 400 s lalt)
+  l (t! homerowmod $tot 400 l ralt)
+  a (t! homerowmod $tot 450 a lctl)
+  ; (t! homerowmod $tot 450 ; rctl)
+  v (t! homerowmod $tot 160 v (multi lmet lalt lctl)) ;; meh
+  m (t! homerowmod $tot 160 m (multi lmet lalt lctl)) ;; meh
+  c (t! homerowmod $tot 160 c (multi lmet lalt lctl lshft)) ;; hyper
+  , (t! homerowmod $tot 160 , (multi lmet lalt lctl lshift)) ;; hyper
+  ;; define each letter
+  q (t! type q) w (t! type w) e (t! type e) r (t! type r) t (t! type t)
+  y (t! type y) u (t! type u) i (t! type i) o (t! type o) p (t! type p)
+  ;; a (t! type a) s (t! type s) d (t! type d) f (t! type f) 
+  g (t! type g) h (t! type h)
+  ;;  j (t! type j) k (t! typek) l (t! type l)
+  ;; c (t! type c) v (t! type v) m (t! type m) , (t! type ,) 
+  z (t! type z) x (t! type x) b (t! type b) 
+  n (t! type n) 
 )
 
 (deflayermap (fn)
