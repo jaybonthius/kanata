@@ -1,41 +1,29 @@
 (defcfg
-process-unmapped-keys yes 
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
 )
 
-(defvirtualkeys
-  fasttypingstate XX
-  ;; PRE1.10 fasttypingtoggle (on-press toggle-virtualkey fasttypingstate)
+(defsrc
 )
 
-(defvar
-  tot 220  ;; time out tap
+;; Define combo chords for home row modifiers
+(defchordsv2
+  ;; Left hand combos
+  (f d) lmet              200 all-released ()  ;; FD = meta
+  (f s) lalt              200 all-released ()  ;; FS = alt
+  (f a) lctl              200 all-released ()  ;; FA = control
+  (v c) (multi lmet lalt lctl)        200 all-released ()  ;; VC = meh
+  (v x) (multi lmet lalt lctl lshft)  200 all-released ()  ;; VX = hyper
+  
+  ;; Right hand combos
+  (j k) ralt              200 all-released ()  ;; JK = alt
+  (j l) rctl              200 all-released ()  ;; JL = control
+  (j ;) rmet              200 all-released ()  ;; J; = meta
+  (m ,) (multi lmet lalt lctl)        200 all-released ()  ;; M. = meh
+  (m .) (multi lmet lalt lctl lshift) 200 all-released ()  ;; M, = hyper
 )
 
-(deftemplate type (action)
-  (multi
-    (fork
-       (hold-for-duration 55 fasttypingstate)
-       ;; PRE1.10 (hold-for-duration 55 fasttypingtoggle) ;; short timeouts seem to work best 
-      XX
-      (lctl rctl lalt ralt lmet rmet)
-    )
-    $action
-  )
-)
-
-(deftemplate homerowmod (timeouttap timeouthold keytap keyhold)
-  (switch
-    ((input virtual fasttypingstate)) (t! type $keytap) break
-    () (tap-hold $timeouttap $timeouthold
-         (t! type $keytap)
-         $keyhold
-       ) break
-  )
-)
-(defsrc )
-
-(deflayermap (base)
-  ;; function keys
+(deflayermap (main)
   f1 brdn
   f2 brup
   f7 prev
@@ -45,28 +33,6 @@ process-unmapped-keys yes
   f11 vold
   f12 volu
   fn (layer-toggle fn)
-  ;; define home row mods
-  f (t! homerowmod $tot 160 f lsft)
-  j (t! homerowmod $tot 160 j rsft)
-  d (t! homerowmod $tot 300 d lmet)
-  k (t! homerowmod $tot 300 k rmet)
-  s (t! homerowmod $tot 400 s lalt)
-  l (t! homerowmod $tot 400 l ralt)
-  a (t! homerowmod $tot 450 a lctl)
-  ; (t! homerowmod $tot 450 ; rctl)
-  v (t! homerowmod $tot 160 v (multi lmet lalt lctl)) ;; meh
-  m (t! homerowmod $tot 160 m (multi lmet lalt lctl)) ;; meh
-  c (t! homerowmod $tot 160 c (multi lmet lalt lctl lshft)) ;; hyper
-  , (t! homerowmod $tot 160 , (multi lmet lalt lctl lshift)) ;; hyper
-  ;; define each letter
-  q (t! type q) w (t! type w) e (t! type e) r (t! type r) t (t! type t)
-  y (t! type y) u (t! type u) i (t! type i) o (t! type o) p (t! type p)
-  ;; a (t! type a) s (t! type s) d (t! type d) f (t! type f) 
-  g (t! type g) h (t! type h)
-  ;;  j (t! type j) k (t! typek) l (t! type l)
-  ;; c (t! type c) v (t! type v) m (t! type m) , (t! type ,) 
-  z (t! type z) x (t! type x) b (t! type b) 
-  n (t! type n) 
 )
 
 (deflayermap (fn)
