@@ -22,18 +22,18 @@
   f11 vold
   f12 volu
   fn (layer-toggle fn)
-  a (t! charmod a lmet)
-  s (t! charmod s lsft)
-  d (t! charmod d lctl)
-  f (t! charmod f lalt)
+  a (t! charmod a lctl)
+  s (t! charmod s lalt)
+  d (t! charmod d lmet)
+  f (t! charmod f lsft)
   v (t! charmod v (multi lmet lalt lctl)) ;; meh
   c (t! charmod c (multi lmet lalt lctl lshft)) ;; hyper
   , (t! charmod , (multi lmet lalt lctl lshift)) ;; hyper
   m (t! charmod m (multi lmet lalt lctl)) ;; meh
-  j (t! charmod j ralt)
-  k (t! charmod k rctl)
-  l (t! charmod l rsft)
-  ; (t! charmod ; rmet)
+  j (t! charmod j rsft)
+  k (t! charmod k rmet)
+  l (t! charmod l ralt)
+  ; (t! charmod ; rctl)
   ;; reserve space and backspace (thumbs on Glove80) for keyboard layers.
 )
 
