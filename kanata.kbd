@@ -4,48 +4,63 @@
 )
 
 (defsrc
+  q    w    e    r    t    y    u    i    o    p
+  a    s    d    f    g    h    j    k    l    ;
+  z    x    c    v    b    n    m    ,    .    '
+  lctl lalt lmet lsft      rsft rmet ralt rctl
+            bspc esc       spc  ret
 )
 
-;; Define combo chords for home row modifiers
-(defchordsv2
-  ;; Left hand combos
-  (f d) lmet              200 all-released ()  ;; FD = meta
-  (f s) lalt              200 all-released ()  ;; FS = alt
-  (f a) lctl              200 all-released ()  ;; FA = control
-  (v c) (multi lmet lalt lctl)        200 all-released ()  ;; VC = meh
-  (v x) (multi lmet lalt lctl lshft)  200 all-released ()  ;; VX = hyper
+(defalias
+  spc_arr (tap-hold 200 200 spc (layer-while-held arrows-numbers))
+  ret_sym (tap-hold 200 200 ret (layer-while-held symbols))
+  bspc_arr (tap-hold 200 200 bspc (layer-while-held arrows-numbers))
+  esc_sym (tap-hold 200 200 esc (layer-while-held symbols))
   
-  ;; Right hand combos
-  (j k) ralt              200 all-released ()  ;; JK = alt
-  (j l) rctl              200 all-released ()  ;; JL = control
-  (j ;) rmet              200 all-released ()  ;; J; = meta
-  (m ,) (multi lmet lalt lctl)        200 all-released ()  ;; M. = meh
-  (m .) (multi lmet lalt lctl lshift) 200 all-released ()  ;; M, = hyper
+  ;; Symbol aliases
+  !    S-1
+  @    S-2
+  #    S-3
+  $    S-4
+  %    S-5
+  ^    S-6
+  &    S-7
+  *    S-8
+  lpar S-9
+  rpar S-0
+  undr S--
+  ~    S-grv
+  +    S-=
+  {    S-[
+  }    S-]
+  |    S-\
+  :    S-;
+  dqt  S-'
+  <    S-,
+  >    S-.
+  ?    S-/
 )
 
-(deflayermap (main)
-  f1 brdn
-  f2 brup
-  f7 prev
-  f8 pp
-  f9 next
-  f10 mute
-  f11 vold
-  f12 volu
-  fn (layer-toggle fn)
+(deflayer base
+  q    w    e    r    t             y    u    i    o    p
+  a    s    d    f    g             h    j    k    l    ;
+  z    x    c    v    b             n    m    ,    .    '
+  lctl lalt lmet lsft               rsft rmet ralt rctl
+            @bspc_arr @esc_sym      @spc_arr @ret_sym
 )
 
-(deflayermap (fn)
-  f1 f1
-  f2 f2
-  f3 f3
-  f4 f4
-  f5 f5
-  f6 f6
-  f7 f7
-  f8 f8
-  f9 f9
-  f10 f10
-  f11 f11
-  f12 f12
+(deflayer arrows-numbers
+  _    7    8    9    _    _    _    up   _    _
+  0    4    5    6    _    _    left down rght _
+  _    1    2    3    _    _    _    _    _    _
+  _    _    _    _         _    _    _    _
+              _  _         _    _
+)
+
+(deflayer symbols
+  grv  @<   @>   -    @undr @^   @{   @}   @$   @|
+  @!   @*   /    =    @&   @#   @lpar @rpar @:  @dqt
+  @~   @+   [    ]    @%   @@   ;    '    .    @?
+  _    _    _    _         _    _    _    _
+            _    _         _    _
 )
