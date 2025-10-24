@@ -1,66 +1,54 @@
 (defcfg
   process-unmapped-keys yes
-  concurrent-tap-hold yes
 )
 
-(defsrc
-  q    w    e    r    t    y    u    i    o    p
-  a    s    d    f    g    h    j    k    l    ;
-  z    x    c    v    b    n    m    ,    .    '
-  lctl lalt lmet lsft      rsft rmet ralt rctl
-            bspc esc       spc  ret
+(defsrc)
+
+;; get cmd key working in emacs terminal
+
+(defvirtualkeys 
+  com.mitchellh.ghostty nop0
+  org.gnu.Emacs nop0
 )
 
 (defalias
-  spc_arr (tap-hold 200 200 spc (layer-while-held arrows-numbers))
-  ret_sym (tap-hold 200 200 ret (layer-while-held symbols))
-  bspc_arr (tap-hold 200 200 bspc (layer-while-held arrows-numbers))
-  esc_sym (tap-hold 200 200 esc (layer-while-held symbols))
-  
-  ;; Symbol aliases
-  !    S-1
-  @    S-2
-  #    S-3
-  $    S-4
-  %    S-5
-  ^    S-6
-  &    S-7
-  *    S-8
-  lpar S-9
-  rpar S-0
-  undr S--
-  ~    S-grv
-  +    S-=
-  {    S-[
-  }    S-]
-  |    S-\
-  :    S-;
-  dqt  S-'
-  <    S-,
-  >    S-.
-  ?    S-/
+  lmet-to-lctl (switch
+    ((input virtual com.mitchellh.ghostty)) f12 break
+    () lmet break
+  )
 )
 
-(deflayer base
-  q    w    e    r    t             y    u    i    o    p
-  a    s    d    f    g             h    j    k    l    ;
-  z    x    c    v    b             n    m    ,    .    '
-  lctl lalt lmet lsft               rsft rmet ralt rctl
-            @bspc_arr @esc_sym      @spc_arr @ret_sym
+(defalias
+  lctl-to-lmet (switch
+    () lctl break
+  )
 )
 
-(deflayer arrows-numbers
-  _    7    8    9    _    _    _    up   _    _
-  0    4    5    6    _    _    left down rght _
-  _    1    2    3    _    _    _    _    _    _
-  _    _    _    _         _    _    _    _
-              _  _         _    _
+(deflayermap (main)
+  f1 brdn
+  f2 brup
+  f7 prev
+  f8 pp
+  f9 next
+  f10 mute
+  f11 vold
+  f12 volu
+  fn (layer-toggle fn)
+  lmet @lmet-to-lctl
 )
 
-(deflayer symbols
-  grv  @<   @>   -    @undr @^   @{   @}   @$   @|
-  @!   @*   /    =    @&   @#   @lpar @rpar @:  @dqt
-  @~   @+   [    ]    @%   @@   ;    '    .    @?
-  _    _    _    _         _    _    _    _
-            _    _         _    _
+(deflayermap (fn)
+  f1 f1
+  f2 f2
+  f3 f3
+  f4 f4
+  f5 f5
+  f6 f6
+  f7 f7
+  f8 f8
+  f9 f9
+  f10 f10
+  f11 f11
+  f12 f12
 )
+
