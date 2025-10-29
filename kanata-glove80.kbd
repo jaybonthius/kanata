@@ -4,18 +4,25 @@
 )
 
 (defsrc
-  q    w    e    r    t    y    u    i    o    p
-  a    s    d    f    g    h    j    k    l    ;
-  z    x    c    v    b    n    m    ,    .    '
-  lctl lalt lmet lsft      rsft rmet ralt rctl
-            bspc esc       spc  ret
+    q    w    e    r    t                  y    u    i    o    p
+    a    s    d    f    g                  h    j    k    l    ;
+    z    x    c    v    b                  n    m    ,    .    '
+    lctl lalt lmet lsft                         rsft rmet ralt rctl
+                   bspc esc  f18      tab  ret spc
 )
 
 (defalias
+  ;; thumb 1
   spc_arr (tap-hold 200 200 spc (layer-while-held arrows-numbers))
-  ret_sym (tap-hold 200 200 ret (layer-while-held symbols))
   bspc_arr (tap-hold 200 200 bspc (layer-while-held arrows-numbers))
+
+  ;; thumb 2
+  ret_sym (tap-hold 200 200 ret (layer-while-held symbols))
   esc_sym (tap-hold 200 200 esc (layer-while-held symbols))
+
+  ;; thumb 3 (tbd)
+  tab_hyper (tap-hold 200 200 tab (multi lmet lalt lctl))
+  ;; TODO: make the left thumb key do something on tap
   
   ;; Symbol aliases
   !    S-1
@@ -42,25 +49,25 @@
 )
 
 (deflayer base
-  q    w    e    r    t             y    u    i    o    p
-  a    s    d    f    g             h    j    k    l    ;
-  z    x    c    v    b             n    m    ,    .    '
-  lctl lalt lmet lsft               rsft rmet ralt rctl
-            @bspc_arr @esc_sym      @spc_arr @ret_sym
+    q    w    e    r    t                  y    u    i    o    p
+    a    s    d    f    g                  h    j    k    l    ;
+    z    x    c    v    b                  n    m    ,    .    '
+    lctl lalt lmet lsft                         rsft rmet ralt rctl
+         @bspc_arr @esc_sym  f18           @tab_hyper  @ret_sym @spc_arr
 )
 
 (deflayer arrows-numbers
-  _    7    8    9    _    _    _    up   _    _
-  0    4    5    6    _    _    left down rght _
-  _    1    2    3    _    _    _    _    _    _
-  _    _    _    _         _    _    _    _
-              _  _         _    _
+  _    7    8    9    _         _    _    up   _    _
+  0    4    5    6    _         _    left down rght _
+  _    1    2    3    _         _    _    _    _    _
+  _    _    _    _                   _    _    _    _
+       _    _    _                   _    _    _
 )
 
 (deflayer symbols
-  grv  @<   @>   -    @undr @^   @{   @}   @$   @|
-  @!   @*   /    =    @&   @#   @lpar @rpar @:  @dqt
-  @~   @+   [    ]    @%   @@   ;    '    .    @?
-  _    _    _    _         _    _    _    _
-            _    _         _    _
+  grv  @<   @>   -    @undr       @^   @{   @}   @$   @|
+  @!   @*   /    =    @&         @#   @lpar @rpar @:  @dqt
+  @~   @+   [    ]    @%         @@   ;    '    .    @?
+  _    _    _    _                    _    _    _    _
+       _    _    _               _    _    _
 )
